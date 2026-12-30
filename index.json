@@ -1,5 +1,37 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T00:00:00.000Z",
-  "presets": []
+  "generatedAt": "2026-12-30T20:09:38.585Z",
+  "presets": [
+    {
+      "id": "terraform-plan",
+      "version": "1.0.0",
+      "path": "presets/cloud/terraform-plan.json",
+      "sha256": "4493a26bcae14f51bb977acc393a0cafd4433d8160db2bd7d652f35239b26730",
+      "title": "Terraform Plan Compactor",
+      "description": "Strips state-refresh, data-source reading, and lock chatter from terraform/tofu plan while preserving changes and diagnostics.",
+      "tags": [
+        "terraform",
+        "iac",
+        "cloud",
+        "devops"
+      ],
+      "author": "pohorg43",
+      "compat": {
+        "minOutfold": "1.12.1",
+        "maxOutfold": "2.x",
+        "capabilities": [
+          "step.stripAnsi",
+          "step.matchOutput",
+          "step.drop",
+          "step.onEmpty"
+        ]
+      },
+      "status": "active",
+      "supersededBy": null,
+      "stats": {
+        "fixtures": 2,
+        "medianTokenSavingsPct": 82.6
+      }
+    }
+  ]
 }

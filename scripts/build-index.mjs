@@ -25,6 +25,7 @@ const lifecycle = JSON.parse(fs.readFileSync(path.join(ROOT, 'lifecycle.json'), 
 const overrides = lifecycle?.overrides || {};
 const indexFile = path.join(ROOT, 'index.json');
 const existing = fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, 'utf8')) : null;
+const existingById = new Map(Array.isArray(existing?.presets) ? existing.presets.map((p) => [p.id, p]) : []);
 
 let verifyPresetObject = null;
 if (outfoldDir && fs.existsSync(path.join(outfoldDir, 'src/presets/store.mjs'))) {
@@ -43,6 +44,8 @@ for (const file of files) {
   if (verifyPresetObject) {
     const v = verifyPresetObject(obj, { rawBytes: buf.length });
     stats = { fixtures: v.summary.total, medianTokenSavingsPct: v.summary.medianTokenSavingsPct };
+  } else if (existingById.get(obj.id)?.sha256 === sha256 && existingById.get(obj.id)?.stats) {
+    stats = existingById.get(obj.id).stats;
   }
   presets.push({
     id: obj.id,

@@ -1,0 +1,74 @@
+{
+  "presetSchema": 1,
+  "id": "terraform-plan",
+  "version": "1.0.0",
+  "title": "Terraform Plan Compactor",
+  "description": "Strips state-refresh, data-source reading, and lock chatter from terraform/tofu plan while preserving changes and diagnostics.",
+  "tags": ["terraform", "iac", "cloud", "devops"],
+  "author": "pohorg43",
+  "license": "MIT",
+  "compat": {
+    "minOutfold": "1.12.1",
+    "maxOutfold": "2.x",
+    "capabilities": ["step.stripAnsi", "step.matchOutput", "step.drop", "step.onEmpty"]
+  },
+  "profile": {
+    "patterns": {
+      "error": ["^Error:", "^╷"],
+      "warn": ["^Warning:"],
+      "ignore": ["Refreshing state\\.\\.\\."]
+    }
+  },
+  "filters": [
+    {
+      "id": "tf-plan-noise",
+      "when": {
+        "command": "^(?:terraform|tofu)\\s+plan\\b",
+        "excludeCommand": "-json\\b",
+        "exitCode": "any",
+        "passthroughArgs": ["-json", "--verbose"]
+      },
+      "applyMode": "pre",
+      "steps": [
+        { "op": "stripAnsi" },
+        {
+          "op": "matchOutput",
+          "contains": "No changes. Your infrastructure matches the configuration.",
+          "output": "terraform plan: no changes"
+        },
+        {
+          "op": "drop",
+          "patterns": [
+            "^.*: Refreshing state\\.\\.\\.",
+            "^.*: Reading\\.\\.\\.",
+            "^.*: Read complete after",
+            "^Acquiring state lock\\.",
+            "^Releasing state lock\\."
+          ],
+          "keepDiagnostic": true
+        },
+        { "op": "onEmpty", "output": "terraform plan: ok" }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "name": "strips refresh, reading, and lock chatter while keeping plan summary",
+      "filterId": "tf-plan-noise",
+      "cmd": "terraform plan",
+      "exitCode": 0,
+      "input": "Acquiring state lock. This may take a few moments...\naws_s3_bucket.logs: Refreshing state... [id=logs]\ndata.aws_caller_identity.current: Reading...\ndata.aws_caller_identity.current: Read complete after 1s [id=123456]\nPlan: 2 to add, 1 to change, 0 to destroy.\nError: missing required tag\nReleasing state lock. This may take a few moments...",
+      "expected": "Plan: 2 to add, 1 to change, 0 to destroy.\nError: missing required tag",
+      "mustKeep": ["Plan: 2 to add", "Error: missing required tag"]
+    },
+    {
+      "name": "short-circuits clean no-changes plan",
+      "filterId": "tf-plan-noise",
+      "cmd": "tofu plan",
+      "exitCode": 0,
+      "input": "Acquiring state lock. This may take a few moments...\naws_s3_bucket.logs: Refreshing state... [id=logs]\nNo changes. Your infrastructure matches the configuration.\nTerraform has compared your real infrastructure against your configuration.",
+      "expected": "terraform plan: no changes",
+      "mustKeep": ["no changes"]
+    }
+  ]
+}
