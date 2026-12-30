@@ -1,0 +1,23 @@
+name: Validate PR
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: pohorg43/outfold
+          ref: main
+          path: _outfold
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate presets (schema, ReDoS, anti-injection, idempotency, cl100k)
+        run: node scripts/validate-presets.mjs --outfold-dir ./_outfold
+      - name: Verify index.json is up to date
+        run: node scripts/build-index.mjs --outfold-dir ./_outfold --check

@@ -1,0 +1,22 @@
+name: Compatibility Matrix
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+jobs:
+  compat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: pohorg43/outfold
+          ref: main
+          path: _outfold
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate presets against latest outfold
+        run: node scripts/validate-presets.mjs --outfold-dir ./_outfold
