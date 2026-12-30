@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "title": "Terraform Plan Compactor",
   "description": "Strips state-refresh, data-source reading, and lock chatter from terraform/tofu plan while preserving changes and diagnostics.",
+  "details": "Designed for daily Terraform and OpenTofu plan runs where 70-90% of output consists of repetitive Refreshing state, Reading, Read complete after, and state-lock status lines.\n\nWhat it keeps:\n- Resource diff blocks, Plan: X to add, Y to change, Z to destroy summaries, and all Error:/Warning: diagnostics (keepDiagnostic is enabled).\n\nBypass behavior:\n- Commands using -json or --verbose are passed through untouched so machine-readable plans and debug logs stay intact. Clean plans with 'No changes. Your infrastructure matches the configuration.' short-circuit to a single summary line.",
   "tags": ["terraform", "iac", "cloud", "devops"],
   "author": "pohorg43",
   "license": "MIT",

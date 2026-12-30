@@ -42,7 +42,7 @@ for (const file of files) {
   const ov = overrides[obj.id] || {};
   let stats = { fixtures: Array.isArray(obj.tests) ? obj.tests.length : 0, medianTokenSavingsPct: 0 };
   if (verifyPresetObject) {
-    const v = verifyPresetObject(obj, { rawBytes: buf.length });
+    const v = verifyPresetObject(obj, { rawBytes: buf.length, allowOutdatedCompat: true });
     stats = { fixtures: v.summary.total, medianTokenSavingsPct: v.summary.medianTokenSavingsPct };
   } else if (existingById.get(obj.id)?.sha256 === sha256 && existingById.get(obj.id)?.stats) {
     stats = existingById.get(obj.id).stats;
@@ -54,6 +54,7 @@ for (const file of files) {
     sha256,
     title: obj.title || obj.id,
     description: obj.description || '',
+    details: typeof obj.details === 'string' ? obj.details : '',
     tags: Array.isArray(obj.tags) ? obj.tags : [],
     author: obj.author || '',
     compat: obj.compat || {},

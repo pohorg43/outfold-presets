@@ -1,14 +1,45 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T20:09:38.585Z",
+  "generatedAt": "2026-12-30T20:20:23.322Z",
   "presets": [
+    {
+      "id": "legacy-docker-logs",
+      "version": "0.9.0",
+      "path": "presets/cloud/legacy-docker-logs.json",
+      "sha256": "6318fa274468a80ec8af820b4c4d705458a03f93b9f1b1875e95f4d896365192",
+      "title": "Legacy Docker Log Trimmer (outfold <=1.10.x)",
+      "description": "Compatibility test preset targeting older outfold <=1.10.x releases; trims healthcheck noise from docker logs.",
+      "details": "This preset intentionally declares maxOutfold: \"1.10.x\" so you can test how outfold handles older catalog presets written before newer core rules existed.\n\nWhat you should see:\n- Catalog search and doctor display an explicit compatibility warning (incompat <=1.10.x).\n- Standard `outfold preset add legacy-docker-logs` refuses installation until you confirm best-effort install via `--force` (or confirm in the TUI).\n- `outfold preset eval legacy-docker-logs` still previews exact cl100k_base savings safely in memory, and SHA-256/security/test checks remain strictly enforced.",
+      "tags": [
+        "docker",
+        "legacy",
+        "compat-test"
+      ],
+      "author": "pohorg43",
+      "compat": {
+        "minOutfold": "1.0.0",
+        "maxOutfold": "1.10.x",
+        "capabilities": [
+          "step.stripAnsi",
+          "step.drop",
+          "step.headTail"
+        ]
+      },
+      "status": "active",
+      "supersededBy": null,
+      "stats": {
+        "fixtures": 2,
+        "medianTokenSavingsPct": 68.4
+      }
+    },
     {
       "id": "terraform-plan",
       "version": "1.0.0",
       "path": "presets/cloud/terraform-plan.json",
-      "sha256": "4493a26bcae14f51bb977acc393a0cafd4433d8160db2bd7d652f35239b26730",
+      "sha256": "624c085fd43611ca3069a84b5ebf6bfa11e660c838faac75a79c9ba3cc75558e",
       "title": "Terraform Plan Compactor",
       "description": "Strips state-refresh, data-source reading, and lock chatter from terraform/tofu plan while preserving changes and diagnostics.",
+      "details": "Designed for daily Terraform and OpenTofu plan runs where 70-90% of output consists of repetitive Refreshing state, Reading, Read complete after, and state-lock status lines.\n\nWhat it keeps:\n- Resource diff blocks, Plan: X to add, Y to change, Z to destroy summaries, and all Error:/Warning: diagnostics (keepDiagnostic is enabled).\n\nBypass behavior:\n- Commands using -json or --verbose are passed through untouched so machine-readable plans and debug logs stay intact. Clean plans with 'No changes. Your infrastructure matches the configuration.' short-circuit to a single summary line.",
       "tags": [
         "terraform",
         "iac",

@@ -41,7 +41,7 @@ let failed = 0;
 
 for (const file of files) {
   const rel = path.relative(ROOT, file).replace(/\\/g, '/');
-  const res = storeMod.verifyPresetFile(file);
+  const res = storeMod.verifyPresetFile(file, { allowOutdatedCompat: true });
   if (!res.ok) {
     failed++;
     console.error(`[FAIL] ${rel}`);
@@ -54,7 +54,8 @@ for (const file of files) {
     continue;
   }
   seenIds.add(res.preset.id);
-  console.log(`[OK] ${rel} (${res.summary.passed}/${res.summary.total} tests, median ${res.summary.medianTokenSavingsPct}%)`);
+  const compatNote = res.compat && !res.compat.ok ? ` [WARN compat: ${res.compat.issues.join('; ')}]` : '';
+  console.log(`[OK] ${rel} (${res.summary.passed}/${res.summary.total} tests, median ${res.summary.medianTokenSavingsPct}%)${compatNote}`);
 }
 
 if (failed > 0) {
