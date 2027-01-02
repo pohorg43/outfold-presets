@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T17:04:07.330Z",
+  "generatedAt": "2027-01-02T17:39:42.504Z",
   "presets": [
     {
       "id": "terraform-plan",
       "version": "1.0.0",
       "path": "presets/cloud/terraform-plan.json",
-      "sha256": "624c085fd43611ca3069a84b5ebf6bfa11e660c838faac75a79c9ba3cc75558e",
+      "sha256": "92f27bb9e84514adb611bcb27221ee500215f03f7110de2c45c0fb18f83259f5",
       "title": "Terraform Plan Compactor",
       "description": "Strips state-refresh, data-source reading, and lock chatter from terraform/tofu plan while preserving changes and diagnostics.",
       "details": "Designed for daily Terraform and OpenTofu plan runs where 70-90% of output consists of repetitive Refreshing state, Reading, Read complete after, and state-lock status lines.\n\nWhat it keeps:\n- Resource diff blocks, Plan: X to add, Y to change, Z to destroy summaries, and all Error:/Warning: diagnostics (keepDiagnostic is enabled).\n\nBypass behavior:\n- Commands using -json or --verbose are passed through untouched so machine-readable plans and debug logs stay intact. Clean plans with 'No changes. Your infrastructure matches the configuration.' short-circuit to a single summary line.",
@@ -18,7 +18,7 @@
       ],
       "author": "pohorg43",
       "compat": {
-        "minOutfold": "1.12.1",
+        "minOutfold": "1.13.0",
         "maxOutfold": "2.x",
         "capabilities": [
           "step.stripAnsi",

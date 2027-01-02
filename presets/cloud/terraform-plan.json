@@ -9,7 +9,7 @@
   "author": "pohorg43",
   "license": "MIT",
   "compat": {
-    "minOutfold": "1.12.1",
+    "minOutfold": "1.13.0",
     "maxOutfold": "2.x",
     "capabilities": ["step.stripAnsi", "step.matchOutput", "step.drop", "step.onEmpty"]
   },
