@@ -1,37 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T20:20:23.322Z",
+  "generatedAt": "2027-01-02T17:04:07.330Z",
   "presets": [
-    {
-      "id": "legacy-docker-logs",
-      "version": "0.9.0",
-      "path": "presets/cloud/legacy-docker-logs.json",
-      "sha256": "6318fa274468a80ec8af820b4c4d705458a03f93b9f1b1875e95f4d896365192",
-      "title": "Legacy Docker Log Trimmer (outfold <=1.10.x)",
-      "description": "Compatibility test preset targeting older outfold <=1.10.x releases; trims healthcheck noise from docker logs.",
-      "details": "This preset intentionally declares maxOutfold: \"1.10.x\" so you can test how outfold handles older catalog presets written before newer core rules existed.\n\nWhat you should see:\n- Catalog search and doctor display an explicit compatibility warning (incompat <=1.10.x).\n- Standard `outfold preset add legacy-docker-logs` refuses installation until you confirm best-effort install via `--force` (or confirm in the TUI).\n- `outfold preset eval legacy-docker-logs` still previews exact cl100k_base savings safely in memory, and SHA-256/security/test checks remain strictly enforced.",
-      "tags": [
-        "docker",
-        "legacy",
-        "compat-test"
-      ],
-      "author": "pohorg43",
-      "compat": {
-        "minOutfold": "1.0.0",
-        "maxOutfold": "1.10.x",
-        "capabilities": [
-          "step.stripAnsi",
-          "step.drop",
-          "step.headTail"
-        ]
-      },
-      "status": "active",
-      "supersededBy": null,
-      "stats": {
-        "fixtures": 2,
-        "medianTokenSavingsPct": 68.4
-      }
-    },
     {
       "id": "terraform-plan",
       "version": "1.0.0",
